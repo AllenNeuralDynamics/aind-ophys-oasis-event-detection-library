@@ -102,7 +102,7 @@ class TestQualityControlDocument(unittest.TestCase):
         metric = qc.build_events_curation_metric(EXPERIMENT_ID, 1)
         document = qc.build_quality_control([metric])
         self.assertIsInstance(document, QualityControl)
-        self.assertEqual(document.default_grouping, ["evaluation"])
+        self.assertEqual(document.default_grouping, ["type", "evaluation"])
 
     def test_write_and_round_trip(self) -> None:
         """The written file validates back into a core v2 QualityControl."""
